@@ -1,0 +1,76 @@
+# 地图素材配置。
+# 约定: 底图整张图正好覆盖世界范围 [0, world_size_m] × [0, world_size_m]（已用 Erangel 验证: 缩放 k=1.0000）。
+# 新增地图: 追加一个 [maps.<name>] 段; sha256/size 可留空, fetch_assets.py 会打印实际值供回填。
+# 网格: 实测 (Taego 8×8、训练场 2×2) 格子恒为 1020 m, 细格 102 m (细格间距尚未验证)。
+
+[defaults]
+assets_dir = "data"
+cache_dir = "data/cache"
+
+[maps.erangel]
+display_name = "Erangel"
+world_size_m = 8160.0
+# 游戏内网格线相对世界原点的偏移 (米)。待用真实截图标定, 先按 0。
+grid_origin_m = [0.0, 0.0]
+
+[maps.erangel.base_map]
+# pubg/api-assets 的 High_Res 是 Git LFS 对象, 走 media.githubusercontent.com
+path = "maps/Erangel_Main_High_Res.png"
+url = "https://media.githubusercontent.com/media/pubg/api-assets/master/Assets/Maps/Erangel_Main_High_Res.png"
+sha256 = "5dc33eac3af60b375cb0e29b7648132dbaa164c75c0310368e8ae585bcbecc45"
+size = 94773167
+
+[maps.erangel.heightmap]
+path = "heightmaps/Erangel_heightmap_16bit.png"
+url = "https://raw.githubusercontent.com/Roman19990311/PUBGMortar.NET-Heightmaps/main/PUBGMortar/Heightmaps/Erangel_heightmap_16bit.png"
+size = 19125827
+
+[maps.erangel.heightmap_meta]
+path = "heightmaps/Erangel_meta.json"
+url = "https://raw.githubusercontent.com/Roman19990311/PUBGMortar.NET-Heightmaps/main/PUBGMortar/Heightmaps/Erangel_meta.json"
+
+[maps.taego]
+display_name = "Taego"
+world_size_m = 8160.0
+# 已用真实截图 data/samples/real_20261230_144623.png (1× 缩放) 标定:
+#   主格线在世界坐标 0, 1020, ..., 8160 m (= world_size_m / 8, 默认值), 暗线 2 px, 取整到像素;
+#   特征配准与网格线只差 0.04 px (0.3 m) → 底图与世界对齐良好, grid_origin_m 保持 0。
+# 细格间距 (默认 world_size_m / 80 = 102 m) 尚未验证: 1× 缩放下游戏不画细格线, 需要放大后的截图。
+grid_origin_m = [0.0, 0.0]
+
+[maps.taego.base_map]
+path = "maps/Taego_Main_High_Res.png"
+url = "https://media.githubusercontent.com/media/pubg/api-assets/master/Assets/Maps/Taego_Main_High_Res.png"
+sha256 = "cd6295ad924cff220bec5680a0f85f2e29483c0d9d1dd409c9f8f4d52d5308d2"
+size = 105408276
+
+[maps.taego.heightmap]
+path = "heightmaps/Taego_heightmap_16bit.png"
+url = "https://raw.githubusercontent.com/Roman19990311/PUBGMortar.NET-Heightmaps/main/PUBGMortar/Heightmaps/Taego_heightmap_16bit.png"
+size = 3981417
+
+[maps.taego.heightmap_meta]
+path = "heightmaps/Taego_meta.json"
+url = "https://raw.githubusercontent.com/Roman19990311/PUBGMortar.NET-Heightmaps/main/PUBGMortar/Heightmaps/Taego_meta.json"
+
+[maps.camp_jackal]
+display_name = "Camp Jackal (训练场)"
+world_size_m = 2040.0
+# 实测 (data/samples/屏幕截图 2026-12-30 160248.png, 1×): 2×2 km, 地图区域同样是 1080 px 见方,
+# 只画中间一条主格线 (世界 1020 m 处, 即 x = 959.5 / y = 539.5)。
+grid_origin_m = [0.0, 0.0]
+
+[maps.camp_jackal.base_map]
+path = "maps/Camp_Jackal_Main_High_Res.png"
+url = "https://media.githubusercontent.com/media/pubg/api-assets/master/Assets/Maps/Camp_Jackal_Main_High_Res.png"
+sha256 = "0db04eded542de9da270f4eb5da96e8c6247054d67952ff358c3fb11781195c2"
+size = 88551608
+
+[maps.camp_jackal.heightmap]
+path = "heightmaps/Camp_Jackal_heightmap_16bit.png"
+url = "https://raw.githubusercontent.com/Roman19990311/PUBGMortar.NET-Heightmaps/main/PUBGMortar/Heightmaps/Camp_Jackal_heightmap_16bit.png"
+size = 4381189
+
+[maps.camp_jackal.heightmap_meta]
+path = "heightmaps/Camp_Jackal_meta.json"
+url = "https://raw.githubusercontent.com/Roman19990311/PUBGMortar.NET-Heightmaps/main/PUBGMortar/Heightmaps/Camp_Jackal_meta.json"

@@ -1,0 +1,27 @@
+# miniconda 环境定义（端侧视觉管线）
+# 创建:  conda env create -f environment.yml
+# 激活:  conda activate pubg_enhance
+# 更新:  conda env update -f environment.yml --prune
+#
+# 说明:
+#  - 只用 conda-forge（nodefaults），避免 Anaconda defaults 频道（本机代理下 403）。
+#  - OpenCV / ONNXRuntime 用 pip 的 headless wheel: conda-forge 的 py-opencv、matplotlib
+#    会拖进 Qt + CUDA（300+ 个包），对端侧工具太重。
+#  - 国内网络可加 pip 镜像: PIP_INDEX_URL=https://pypi.tuna.tsinghua.edu.cn/simple
+#  - 训练检测模型需要的 torch/ultralytics 另开环境，不要塞进这里。
+name: pubg_enhance
+channels:
+  - conda-forge
+  - nodefaults
+dependencies:
+  - python=3.11
+  - numpy
+  - scipy
+  - pillow
+  - tqdm
+  - pytest
+  - pip
+  - pip:
+      - opencv-python-headless   # SIFT/ORB/AKAZE + findHomography + matchTemplate
+      - onnxruntime              # 端侧跑小检测模型（标点/箭头）
+      - mss                      # 桌面截图（不读内存、不注入）

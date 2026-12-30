@@ -1,0 +1,5 @@
+# 素材、缓存、截图: 体积大 (300 MB+), 用 scripts/fetch_assets.py 重新下载
+data/
+__pycache__/
+*.pyc
+.pytest_cache/
